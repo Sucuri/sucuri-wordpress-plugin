@@ -411,7 +411,7 @@ class SucuriScanAPI extends SucuriScanOption
             sprintf(__('API key recovery for domain: %s', 'sucuri-scanner'), $domain)
         );
 
-        return SucuriScanInterface::info($res['output']['message']);
+        return SucuriScanInterface::info(esc_html($res['output']['message']));
     }
 
     /**

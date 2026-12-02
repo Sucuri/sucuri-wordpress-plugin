@@ -87,8 +87,7 @@
         <p>{{A web cache (or HTTP cache) is an information technology for the temporary storage (caching) of web documents, such as HTML pages and images, to reduce bandwidth usage, server load, and perceived lag. A web cache system stores copies of documents passing through it; subsequent requests may be satisfied from the cache if certain conditions are met. A web cache system can refer either to an appliance, or to a computer program. &mdash; <a href="https://en.wikipedia.org/wiki/Web_cache" target="_blank" rel="noopener">WikiPedia - Web Cache</a>}}</p>
         
         <div class="firewall-clear-cache-path">
-            <form action="%%SUCURI.URL.Firewall%%" method="post"
-                class="sucuriscan-%%SUCURI.Firewall.APIKeyFormVisibility%%">
+            <form action="%%SUCURI.URL.Firewall%%" method="post">
                 <input type="hidden" name="sucuriscan_page_nonce" value="%%SUCURI.PageNonce%%" />
                 <input type="hidden" name="form_action" value="firewall_clear_cache" />
                 <h3 class="lead">Clear Cache by Path</h3>

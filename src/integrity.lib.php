@@ -52,6 +52,7 @@ class SucuriScanIntegrity
     public static function pageIntegrity()
     {
         $params = array();
+        $params['SiteCheck.Refresh'] = (SucuriScanRequest::get(':sitecheck_refresh') !== false) ? 'true' : 'false';
 
         self::pageIntegritySubmission();
 

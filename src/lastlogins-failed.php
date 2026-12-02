@@ -85,7 +85,7 @@ function sucuriscan_failed_logins_panel()
         }
 
         $template_variables['FailedLogins.PaginationLinks'] = SucuriScanTemplate::pagination(
-            '%%SUCURI.URL.Lastlogins%%#failed',
+            SucuriScanTemplate::getUrl('lastlogins') . '#failed',
             $failed_logins['count'],
             $max_per_page
         );

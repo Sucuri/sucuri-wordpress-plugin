@@ -65,10 +65,12 @@ class SucuriScanHook extends SucuriScanEvent
             $mime_type = $data->post_mime_type;
         }
 
-        /* translators: %1$s: media id, %2$s: media title, %3$s: mime type */
-        $message = sprintf(__('Media file added; ID: %1$s; name: %2$s; type: %3$s', 'sucuri-scanner'), $id, $title, $mime_type);
-        self::reportNoticeEvent($message);
-        self::notifyEvent('post_publication', $message);
+        $format =
+            /* translators: %1$s: media id, %2$s: media title, %3$s: mime type */
+            __('Media file added; ID: %1$s; name: %2$s; type: %3$s', 'sucuri-scanner');
+        self::reportNoticeEvent(sprintf($format, $id, $title, $mime_type));
+        /* authors set the title and the alert email is HTML: escape it there (the audit log escapes on display) */
+        self::notifyEvent('post_publication', sprintf($format, $id, self::escape($title), self::escape($mime_type)));
     }
 
     /**

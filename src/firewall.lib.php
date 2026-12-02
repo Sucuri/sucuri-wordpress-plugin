@@ -611,7 +611,7 @@ class SucuriScanFirewall extends SucuriScanAPI
 
         if ($out && !empty($out['messages'])) {
             $response['ok'] = (bool) ($out['status'] == 1);
-            $response['msg'] = implode(";\x20", self::normalizeMessages($out['messages']));
+            $response['msg'] = implode(";\x20", array_map('esc_html', self::normalizeMessages($out['messages'])));
 
             if ($out['status'] == 1) {
                 /* translators: %s: IP address */
@@ -651,7 +651,7 @@ class SucuriScanFirewall extends SucuriScanAPI
         $out = self::apiCallFirewall('POST', $params);
 
         $response['ok'] = (bool) ($out['status'] == 1);
-        $response['msg'] = implode(";\x20", self::normalizeMessages($out['messages']));
+        $response['msg'] = implode(";\x20", array_map('esc_html', self::normalizeMessages($out['messages'])));
 
         if ($out['status'] == 1) {
             /* translators: %s: IP address */
@@ -766,7 +766,7 @@ class SucuriScanFirewall extends SucuriScanAPI
             $response = sprintf(
                 '<div class="sucuriscan-inline-alert-%s"><p>%s</p></div>',
                 ($out['status'] == 1) ? 'success' : 'error',
-                implode('<br>', $messages)
+                implode('<br>', array_map('esc_html', $messages))
             );
 
             $context = ($path) ? sprintf("path '%s'", $path) : 'global';

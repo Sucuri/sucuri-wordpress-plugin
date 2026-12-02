@@ -171,7 +171,7 @@ function sucuriscan_lastlogins_all()
 
         // Generate the pagination for the list.
         $params['UserList.Pagination'] = SucuriScanTemplate::pagination(
-            '%%SUCURI.URL.Lastlogins%%',
+            SucuriScanTemplate::getUrl('lastlogins'),
             $last_logins['total'],
             $max_per_page
         );
