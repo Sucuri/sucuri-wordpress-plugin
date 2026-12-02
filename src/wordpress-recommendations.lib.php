@@ -114,7 +114,7 @@ class SucuriWordPressRecommendations
             unset($recommendations['wpSaltExistenceChecker']);
         }
         if (file_exists(ABSPATH.'/wp-config.php') &&
-        (filemtime(ABSPATH.'/wp-config.php') > strtotime('-12 months'))) {
+        (filemtime(ABSPATH.'/wp-config.php') > (time() - YEAR_IN_SECONDS))) {
             unset($recommendations['wpSaltAgeDiscriminator']);
         }
 

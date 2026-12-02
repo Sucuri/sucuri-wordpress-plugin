@@ -54,7 +54,7 @@ test.describe("Settings · General", () => {
     await page.getByTestId("sucuriscan_timezone_submit").click();
     await expectNotice(
       page,
-      "The timezone for the date and time in the audit logs has been changed",
+      "The timezone for the date and time in the plugin has been changed",
     );
   });
 

@@ -314,7 +314,7 @@ class SucuriScanFirewall extends SucuriScanAPI
         $params = array();
 
         /* logs are available after 24 hours */
-        $date = SucuriScan::datetime(strtotime('-1 day'), 'Y-m-d');
+        $date = SucuriScanDateTime::relative('-1 day');
 
         $params['AuditLogs.DateYears'] = self::dates('years', $date);
         $params['AuditLogs.DateMonths'] = self::dates('months', $date);

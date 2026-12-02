@@ -224,7 +224,7 @@ class SucuriScanSettingsPosthack extends SucuriScanSettings
 
         if ($user_list) {
             foreach ($user_list as $user) {
-                $user->user_registered_timestamp = strtotime($user->user_registered);
+                $user->user_registered_timestamp = SucuriScanDateTime::toEpoch($user->user_registered, new DateTimeZone('UTC'));
                 $user->user_registered_formatted = SucuriScan::datetime($user->user_registered_timestamp);
                 $disabled = ($user->user_login == $session->user_login) ? 'disabled' : '';
 

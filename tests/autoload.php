@@ -70,6 +70,21 @@ if (file_exists(BASE_DIR . '/vendor/autoload.php')) {
     require BASE_DIR . '/vendor/autoload.php';
 }
 
+if (!function_exists('wp_timezone')) {
+    /**
+     * Test stub for wp_timezone(), defaulting to UTC.
+     *
+     * A test can set $GLOBALS['__test_wp_timezone'] to a timezone name, or
+     * stub the function with Brain Monkey.
+     *
+     * @return DateTimeZone Site timezone.
+     */
+    function wp_timezone()
+    {
+        return new DateTimeZone(isset($GLOBALS['__test_wp_timezone']) ? $GLOBALS['__test_wp_timezone'] : 'UTC');
+    }
+}
+
 if (!function_exists('wp_create_nonce')) {
     function wp_create_nonce($s)
     {
@@ -132,6 +147,7 @@ if (!function_exists('wp_get_current_user')) {
 }
 
 require BASE_DIR . '/src/base.lib.php';
+require BASE_DIR . '/src/datetime.lib.php';
 require BASE_DIR . '/src/request.lib.php';
 require BASE_DIR . '/src/fileinfo.lib.php';
 require BASE_DIR . '/src/cache.lib.php';

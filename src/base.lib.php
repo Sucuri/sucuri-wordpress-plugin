@@ -701,38 +701,23 @@ class SucuriScan
     }
 
     /**
-     * Retrieve the date in localized format, based on timestamp.
+     * Render a timestamp in the display timezone.
      *
-     * If the locale specifies the locale month and weekday, then the locale will
-     * take over the format for the date. If it isn't, then the date format string
-     * will be used instead.
+     * The display timezone is the plugin's timezone override when one is set,
+     * otherwise the timezone from Settings > General. With no format, the
+     * site's date and time formats are used, falling back to the WordPress
+     * defaults when they would print nothing.
      *
-     * @param  null|string|int $timestamp Unix timestamp.
+     * @see SucuriScanDateTime::format()
+     *
+     * @param  null|string|int $timestamp Unix timestamp, defaults to now.
      * @param  string          $format    Optional format for the date and time.
-     * @return string                     The date, translated if locale specifies it.
+     * @return string                     The formatted date.
      */
     public static function datetime($timestamp = null, $format = null)
     {
-        $diff = 0; /* use server time */
-        $tz = SucuriScanOption::getOption(':timezone');
-        $length = strlen($tz); /* example: UTC+12.75 */
-
         if ($timestamp === null) {
             $timestamp = time();
-        }
-
-        if (
-            $length === 9
-            && substr($tz, 0, 3) === 'UTC'
-            && ($tz[3] === '-' || $tz[3] === '+')
-            && $tz[6] === '.'
-        ) {
-            $hour = (float) substr($tz, 4);
-            $sign = ($tz[3] === '-') ? -1 : +1;
-            $diff = ($hour * $sign);
-        } else {
-            /* reset; value seems to be corrupt */
-            SucuriScanOption::deleteOption(':timezone');
         }
 
         if ($format === null) {
@@ -742,12 +727,24 @@ class SucuriScan
             /* missing, blank or non-printing core formats would render an empty date */
             $format = sprintf(
                 "%s\x20%s",
-                is_string($date_format) && trim(gmdate($date_format)) !== '' ? $date_format : 'F j, Y',
-                is_string($time_format) && trim(gmdate($time_format)) !== '' ? $time_format : 'g:i a'
+                self::printableFormat($date_format) ? $date_format : 'F j, Y',
+                self::printableFormat($time_format) ? $time_format : 'g:i a'
             );
         }
 
-        return gmdate($format, (intval($timestamp) + ($diff * 3600)));
+        return SucuriScanDateTime::format($timestamp, $format);
+    }
+
+    /**
+     * Whether a date format string renders any visible characters.
+     *
+     * @param  mixed $format Date format from the site options.
+     * @return bool          True when the format prints something.
+     */
+    private static function printableFormat($format)
+    {
+        return is_string($format)
+            && trim(SucuriScanDateTime::format(0, $format, new DateTimeZone('UTC'))) !== '';
     }
 
     /**

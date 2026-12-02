@@ -210,6 +210,7 @@ add_action('plugins_loaded', 'sucuriscan_load_plugin_textdomain');
 
 /* Load all classes before anything else. */
 require_once 'src/base.lib.php';
+require_once 'src/datetime.lib.php';
 require_once 'src/request.lib.php';
 require_once 'src/cookie.lib.php';
 require_once 'src/fileinfo.lib.php';

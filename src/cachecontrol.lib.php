@@ -75,14 +75,14 @@ class SucuriScanCacheHeaders extends SucuriScan
         ));
 
         if ($futurePostQuery->have_posts()) {
-            $localNowTime = intval(current_time('timestamp', 0));
+            $now = time();
 
             while ($futurePostQuery->have_posts()) {
                 $futurePostQuery->the_post();
-                $localFutureTime = get_the_time('U');
+                $futureTime = (int) get_post_time('U', true);
 
-                if (($localNowTime + $maxTimeFuture) > $localFutureTime) {
-                    $maxTimeFuture = $localFutureTime - $localNowTime + wp_rand(2, 32);
+                if (($now + $maxTimeFuture) > $futureTime) {
+                    $maxTimeFuture = $futureTime - $now + wp_rand(2, 32);
                 }
             }
 
@@ -150,8 +150,12 @@ class SucuriScanCacheHeaders extends SucuriScan
         }
 
         if ($optionName == 'singles') {
-            $dateNow = new DateTime();
-            $dateModified = new DateTime(get_the_modified_date('c'));
+            $modifiedTime = get_post_timestamp(null, 'modified');
+
+            /* unknown modification date: treat as fresh rather than as 1970 */
+            if ($modifiedTime === false) {
+                $modifiedTime = time();
+            }
 
             $lastComment = get_comments(array(
                 'post_id' => get_the_ID(),
@@ -161,12 +165,11 @@ class SucuriScanCacheHeaders extends SucuriScan
             ));
 
             if ($lastComment != null) {
-                $lastCommentDate = new DateTime($lastComment[0]->comment_date);
-                $dateModified = max(array($dateModified, $lastCommentDate));
+                $commentTime = SucuriScanDateTime::toEpoch($lastComment[0]->comment_date_gmt, new DateTimeZone('UTC'));
+                $modifiedTime = max($modifiedTime, (int) $commentTime);
             }
 
-            $dateDiff = $dateNow->diff($dateModified);
-            $monthsStale = $dateDiff->m + ($dateDiff->y * 12);
+            $monthsStale = SucuriScanDateTime::monthsSince($modifiedTime);
 
             if ($monthsStale > 0) {
                 $maxAge = intval($maxAge * (($monthsStale + 12) / 12));
@@ -233,9 +236,12 @@ class SucuriScanCacheHeaders extends SucuriScan
         } elseif (is_404()) {
             return $this->getCacheDirectiveFromOption('404_not_found');
         } elseif (is_date()) {
-            if ((is_year() && strcmp(get_the_time('Y'), gmdate('Y')) < 0) ||
-                (is_month() && strcmp(get_the_time('Y-m'), gmdate('Y-m')) < 0) ||
-                ((is_day() || is_time()) && strcmp(get_the_time('Y-m-d'), gmdate('Y-m-d')) < 0)) {
+            /* archive dates are site-local, so "now" is too */
+            $site = wp_timezone();
+
+            if ((is_year() && strcmp(get_the_time('Y'), SucuriScanDateTime::format(time(), 'Y', $site)) < 0) ||
+                (is_month() && strcmp(get_the_time('Y-m'), SucuriScanDateTime::format(time(), 'Y-m', $site)) < 0) ||
+                ((is_day() || is_time()) && strcmp(get_the_time('Y-m-d'), SucuriScanDateTime::format(time(), 'Y-m-d', $site)) < 0)) {
                 return $this->getCacheDirectiveFromOption('dates');
             } else {
                 return $this->getCacheDirectiveFromOption('home');

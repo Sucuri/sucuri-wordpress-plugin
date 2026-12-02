@@ -42,7 +42,9 @@ function sucuriscan_loggedin_users_panel()
 
         foreach ((array) $logged_in_users as $logged_in_user) {
             $logged_in_user['last_activity_datetime'] = SucuriScan::datetime($logged_in_user['last_activity']);
-            $logged_in_user['user_registered_datetime'] = SucuriScan::datetime(strtotime($logged_in_user['user_registered']));
+            $logged_in_user['user_registered_datetime'] = SucuriScan::datetime(
+                SucuriScanDateTime::toEpoch($logged_in_user['user_registered'], new DateTimeZone('UTC'))
+            );
 
             $params['LoggedInUsers.List'] .= SucuriScanTemplate::getSnippet(
                 'lastlogins-loggedin',
@@ -174,7 +176,7 @@ if (!function_exists('sucuriscan_set_online_user')) {
         $current_user = ($user instanceof WP_User) ? $user : wp_get_current_user();
         $current_user_id = $current_user->ID;
         $remote_addr = SucuriScan::getRemoteAddr();
-        $current_time = current_time('timestamp');
+        $current_time = time();
         $logged_in_users = sucuriscan_get_online_users();
 
         /* build the dataset for the transient variable */
@@ -203,7 +205,14 @@ if (!function_exists('sucuriscan_set_online_user')) {
             if ($user['user_id'] == $current_user_id
                 && strcmp($user['remote_addr'], $remote_addr) == 0
             ) {
-                if ($user['last_activity'] < ($current_time - (15 * 60))) {
+                /**
+                 * Versions up to 2.8.1 stored the site-local "timestamp" from
+                 * current_time('timestamp'), which runs ahead of time() on
+                 * sites east of UTC. Refresh such entries instead of waiting.
+                 */
+                if ($user['last_activity'] < ($current_time - (15 * 60))
+                    || $user['last_activity'] > $current_time
+                ) {
                     $update_existing = true;
                     $item_index = $i;
                     break;
