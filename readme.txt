@@ -5,7 +5,7 @@ Tags: malware, security, firewall, scan, spam, virus, sucuri, protection, blockl
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.8.1
+Stable tag: 2.8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -263,6 +263,11 @@ This version removes the dependency on the discontinued https://wordpress.sucuri
 This version adds an option to refresh the malware scan results on demand, as well as several small bug fixes and improvements.
 
 == Changelog ==
+= 2.8.2 =
+* Improve the security of the Firewall Audit Logs and Events Reporting pages. Updating is recommended.
+* Fix the page links under the Post-Hack Actions user list, which opened a blank Settings page instead of the next page of users.
+* Fix dates and times showing hours apart across the plugin, for example successful and failed logins in Last Logins. Every date now uses the timezone from the WordPress general settings, including daylight saving time, unless the plugin's Timezone Override is set to UTC or a fixed offset.
+
 = 2.8.1 =
 * Fix the Last Logins date and time column showing up blank when the site's date or time format setting is empty or invalid. The WordPress default format is used instead.
 * Fix logins completed through Two-Factor Authentication not being recorded in Last Logins or reported to other plugins that watch for logins.
