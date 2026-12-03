@@ -148,12 +148,11 @@ class SucuriScanAuditLogs
             $start_date = SucuriScanRequest::get('startDate', '[0-9]{4}-[0-9]{2}-[0-9]{2}');
             $end_date = SucuriScanRequest::get('endDate', '[0-9]{4}-[0-9]{2}-[0-9]{2}');
 
-            if ($start_date
-                && $end_date
-                && strtotime($start_date) !== false
-                && strtotime($end_date) !== false
-                && strtotime($start_date) <= strtotime($end_date)
-            ) {
+            $utc = new DateTimeZone('UTC');
+            $start_epoch = SucuriScanDateTime::toEpoch($start_date, $utc);
+            $end_epoch = SucuriScanDateTime::toEpoch($end_date, $utc);
+
+            if ($start_epoch !== false && $end_epoch !== false && $start_epoch <= $end_epoch) {
                 $filters['startDate'] = $start_date;
                 $filters['endDate'] = $end_date;
             } else {
@@ -220,23 +219,27 @@ class SucuriScanAuditLogs
             $result['limited'] = true;
         }
 
-        $queuelogs = SucuriScanAPI::getAuditLogsFromQueue();
+        if (is_array($auditlogs)) {
+            $auditlogs = SucuriScanAPI::filterAuditLogs($auditlogs, $filters);
+        }
+
+        /**
+         * Queue lines are dated in UTC and the server's in US Eastern time, so
+         * each source is parsed on its own before the two are combined.
+         */
+        $queuelogs = SucuriScanAPI::getAuditLogsFromQueue($filters);
 
         if (is_array($queuelogs) && !empty($queuelogs['output'])) {
             $result['queueSize'] = (int) $queuelogs['total_entries'];
 
-            if (!$auditlogs || empty($auditlogs['output'])) {
+            if (!is_array($auditlogs) || empty($auditlogs['output'])) {
                 $auditlogs = $queuelogs;
             } else {
-                $auditlogs['output'] = array_merge(
-                    $queuelogs['output'],
-                    (array) $auditlogs['output']
+                $auditlogs['output_data'] = array_merge(
+                    (array) $queuelogs['output_data'],
+                    (array) $auditlogs['output_data']
                 );
             }
-        }
-
-        if (is_array($auditlogs)) {
-            $auditlogs = SucuriScanAPI::filterAuditLogs($auditlogs, $filters);
         }
 
         $result['auditlogs'] = $auditlogs;
@@ -593,15 +596,12 @@ class SucuriScanAuditLogs
             return null; /* incompatible JSON data */
         }
 
-        $offset = strpos($key, '_');
-        $timestamp = $offset === false ? $key : substr($key, 0, $offset);
-
         $parsed = SucuriScanAPI::filterAuditLogs(
             array(
                 'output' => array(
                     sprintf(
                         '%s %s : %s',
-                        SucuriScan::datetime($timestamp, 'Y-m-d H:i:s'),
+                        SucuriScanDateTime::queueDatetime($key),
                         SucuriScan::getSiteEmail(),
                         $message
                     ),

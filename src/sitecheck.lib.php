@@ -137,7 +137,7 @@ class SucuriScanSiteCheck extends SucuriScanAPI
                 $results = implode("\x20", $results['SYSTEM']['ERROR']);
             }
 
-            return SucuriScanInterface::error('SiteCheck error: ' . $results);
+            return SucuriScanInterface::error('SiteCheck error: ' . esc_html($results));
         }
 
         /* cache the results for some time. */
@@ -291,8 +291,9 @@ class SucuriScanSiteCheck extends SucuriScanAPI
                         'sitecheck-malware',
                         array(
                             'Malware.InfectedURL' => $info['infected_url'],
+                            'Malware.InfectedHref' => esc_url($info['infected_url']),
                             'Malware.MalwareType' => $info['malware_type'],
-                            'Malware.MalwareDocs' => $info['malware_docs'],
+                            'Malware.MalwareDocs' => esc_url($info['malware_docs']),
                             'Malware.AlertMessage' => $info['alert_message'],
                             'Malware.MalwarePayload' => $info['malware_payload'],
                         )
@@ -334,7 +335,7 @@ class SucuriScanSiteCheck extends SucuriScanAPI
                 $params['Blocklist.Content'] .= SucuriScanTemplate::getSnippet(
                     'sitecheck-blocklist',
                     array(
-                        'Blocklist.URL' => $url,
+                        'Blocklist.URL' => esc_url($url),
                         'Blocklist.Status' => $type,
                         'Blocklist.Service' => $title,
                     )
@@ -377,7 +378,7 @@ class SucuriScanSiteCheck extends SucuriScanAPI
                 array(
                     'Recommendations.Title' => $recommendation[0],
                     'Recommendations.Value' => $recommendation[1],
-                    'Recommendations.URL' => $recommendation[2],
+                    'Recommendations.URL' => esc_url($recommendation[2]),
                 )
             );
         }

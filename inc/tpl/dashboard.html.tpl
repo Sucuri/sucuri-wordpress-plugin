@@ -2,30 +2,6 @@
 
 <script type="text/javascript">
     jQuery(function ($) {
-        function sucuriscanSiteCheckLinks(target, links) {
-            if (!Array.isArray(links) || links.length === 0) {
-                $(target).html('<div><em>{{No data available}}</em></div>');
-                return;
-            }
-
-            var $tbody = $('<tbody>');
-
-            $.each(links, function (_, href) {
-                var $a = $('<a>', {
-                    href:   href,
-                    target: '_blank',
-                    rel:    'noopener noreferrer',
-                    class:  'sucuriscan-monospace',
-                    text:   href
-                });
-                $tbody.append($('<tr>').append($('<td>').append($a)));
-            });
-
-            $(target).html(
-                $('<table>', {class: 'wp-list-table widefat sucuriscan-table'}).html($tbody)
-            );
-        }
-
         $.post(
             '%%SUCURI.AjaxURL.Dashboard%%',
             {
@@ -46,20 +22,14 @@
     });
 
     jQuery(function ($) {
-        /**
-         * HTML‑escape helper.  We leave "<", ">", "=" untouched because they are
-         * often part of version strings (e.g. "PHP 7.4 < 7.4.1").
-         * They are not a script‑injection vector by themselves, yet we still
-         * encode &, ", ', ` for safety.
-         */
+        /* HTML-escape remote API values before they are concatenated into markup; existing entities are kept */
         function esc(str) {
             return String(str)
-                .replace(/&/g, '&amp;')
+                .replace(/&(?!(?:[a-z]+|#[0-9]+|#x[0-9a-f]+);)/gi, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;')
-                .replace(/`/g, '&#96;')
-                .replace(/\//g, '&#x2F;')
-                .replace(/=/g, '&#x3D;');
+                .replace(/'/g, '&#39;');
         }
 
         function getSeverityLabel(code) {
@@ -76,7 +46,7 @@
             var cve      = esc(vuln.cve_id            || 'Unknown');
             var desc     = esc(vuln.description       || 'No description available.');
             var severity = esc(getSeverityLabel(vuln.severity));
-            var affected = vuln.affected_version  || 'Not specified';
+            var affected = esc(vuln.affected_version || 'Not specified');
 
             return (
                 '<div class="sucuriscan-collapsible-table-source-block">' +

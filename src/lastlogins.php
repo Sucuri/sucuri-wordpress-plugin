@@ -171,7 +171,7 @@ function sucuriscan_lastlogins_all()
 
         // Generate the pagination for the list.
         $params['UserList.Pagination'] = SucuriScanTemplate::pagination(
-            '%%SUCURI.URL.Lastlogins%%',
+            SucuriScanTemplate::getUrl('lastlogins'),
             $last_logins['total'],
             $max_per_page
         );
@@ -265,12 +265,15 @@ if (!function_exists('sucuriscan_set_lastlogin')) {
         $current_user = get_user_by('login', $user_login);
         $remote_addr = SucuriScan::getRemoteAddr();
 
+        $now = time();
         $login_info = array(
             'user_id' => $current_user->ID,
             'user_login' => $current_user->user_login,
             'user_remoteaddr' => $remote_addr,
             'user_hostname' => @gethostbyaddr($remote_addr),
-            'user_lastlogin' => current_time('mysql')
+            /* site-local wall clock, kept for older plugin versions reading this file */
+            'user_lastlogin' => SucuriScanDateTime::format($now, SucuriScanDateTime::MYSQL, wp_timezone()),
+            'user_lastlogin_ts' => $now,
         );
 
         @file_put_contents(
@@ -349,7 +352,7 @@ function sucuriscan_get_logins($limit = 10, $offset = 0, $user_id = 0)
             continue;
         }
 
-        $last_login['user_lastlogin_timestamp'] = strtotime($last_login['user_lastlogin']);
+        $last_login['user_lastlogin_timestamp'] = SucuriScanDateTime::loginTimestamp($last_login);
         $last_login['user_registered_timestamp'] = 0;
 
         // Only administrators can see all login stats.
@@ -396,7 +399,10 @@ function sucuriscan_get_logins($limit = 10, $offset = 0, $user_id = 0)
                     $last_logins['entries'][$key]['user_status'] = $dbentry->user_status;
                     $last_logins['entries'][$key]['display_name'] = $dbentry->display_name;
                     $last_logins['entries'][$key]['user_registered'] = $dbentry->user_registered;
-                    $last_logins['entries'][$key]['user_registered_timestamp'] = strtotime($dbentry->user_registered);
+                    $last_logins['entries'][$key]['user_registered_timestamp'] = SucuriScanDateTime::toEpoch(
+                        $dbentry->user_registered,
+                        new DateTimeZone('UTC')
+                    );
                 }
             }
         }

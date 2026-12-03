@@ -8,7 +8,7 @@
  * Author: Sucuri Inc.
  * Text Domain: sucuri-scanner
  * Domain Path: /lang
- * Version: 2.8.1
+ * Version: 2.8.2
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * License: GPL v2 or later
@@ -89,7 +89,7 @@ define('SUCURISCAN', 'sucuriscan');
 /**
  * Current version of the plugin's code.
  */
-define('SUCURISCAN_VERSION', '2.8.1');
+define('SUCURISCAN_VERSION', '2.8.2');
 
 /**
  * Defines the human readable name of the plugin.
@@ -210,6 +210,7 @@ add_action('plugins_loaded', 'sucuriscan_load_plugin_textdomain');
 
 /* Load all classes before anything else. */
 require_once 'src/base.lib.php';
+require_once 'src/datetime.lib.php';
 require_once 'src/request.lib.php';
 require_once 'src/cookie.lib.php';
 require_once 'src/fileinfo.lib.php';

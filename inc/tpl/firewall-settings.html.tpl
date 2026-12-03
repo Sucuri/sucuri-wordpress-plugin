@@ -19,10 +19,10 @@
                         typeof data.settings[name] === 'string'
                     ) {
                         value = data.settings[name];
-                        $('#firewall-settings-table tbody').append('<tr>' +
-                            '<td><label>' + name + '</label></td>' +
-                            '<td><span class="sucuriscan-monospace">' +
-                            value + '</span></td></tr>');
+                        $('#firewall-settings-table tbody').append($('<tr>').append(
+                            $('<td>').append($('<label>').text(name)),
+                            $('<td>').append($('<span>', {class: 'sucuriscan-monospace', text: value}))
+                        ));
                     }
                 }
             } else {
@@ -36,7 +36,11 @@
                     class: 'updated sucuriscan-alert sucuriscan-alert-updated'
                 })
                     .append($('<a>', { href:'#', class:'close', text:'×', click: e => { e.preventDefault(); $(e.currentTarget).parent().slideUp(); } }))
-                    .append($('<p>').html('<b>SUCURI:</b> Firewall returned domain <code>' + wafDomain + '</code> which differs from configured <code>' + domain + '</code>. Please verify your WAF settings.'));
+                    .append($('<p>').append(
+                        '<b>SUCURI:</b> Firewall returned domain ', $('<code>').text(wafDomain),
+                        ' which differs from configured ', $('<code>').text(domain),
+                        '. Please verify your WAF settings.'
+                    ));
 
                 const $target = $('#firewall-clear-cache-response');
 

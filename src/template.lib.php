@@ -56,45 +56,35 @@ class SucuriScanTemplate extends SucuriScanRequest
      */
     private static function replacePseudoVars($content = '', $params = array())
     {
+        global $locale;
+
         $params = is_array($params) ? $params : array();
 
-        foreach ($params as $keyname => $kvalue) {
-            $tplkey = 'SUCURI.' . $keyname;
-            $with_escape = '%%' . $tplkey . '%%';
-            $wout_escape = '%%%' . $tplkey . '%%%';
+        /* translate the template's own strings before any value is inserted */
+        $content = preg_replace_callback(
+            '~{{(.+?)}}~',
+            function ($match) use ($locale) {
+                /* phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText */
+                return ('en_US' !== $locale) ? __($match[1], 'sucuri-scanner') : $match[1];
+            },
+            $content
+        );
 
+        $map = array();
+
+        foreach ($params as $keyname => $kvalue) {
             if (is_bool($kvalue)) {
                 $kvalue = ($kvalue === true) ? 'True' : 'False';
             } elseif (!is_string($kvalue) && !is_numeric($kvalue)) {
                 $kvalue = gettype($kvalue);
             }
 
-            if (strpos($content, $wout_escape) !== false) {
-                $content = str_replace($wout_escape, $kvalue, $content);
-                continue;
-            }
-
-            if (strpos($content, $with_escape) !== false) {
-                $kvalue = SucuriScan::escape($kvalue);
-                $content = str_replace($with_escape, $kvalue, $content);
-                continue;
-            }
+            $map['%%%SUCURI.' . $keyname . '%%%'] = (string) $kvalue;
+            $map['%%SUCURI.' . $keyname . '%%'] = SucuriScan::escape($kvalue);
         }
 
-        global $locale;
-
-        preg_match_all('~{{(.+?)}}~', $content, $matches);
-
-        if (!empty($matches[1])) {
-            foreach ($matches[1] as $index => $string) {
-                $search = $matches[0][$index];
-                /* phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText */
-                $replace = ('en_US' !== $locale) ? __($string, 'sucuri-scanner') : $string;
-                $content = str_replace($search, $replace, $content);
-            }
-        }
-
-        return $content;
+        /* single pass: inserted values are never re-scanned for pseudo-variables */
+        return strtr($content, $map);
     }
 
     /**
@@ -118,7 +108,7 @@ class SucuriScanTemplate extends SucuriScanRequest
         $params['WordPressVersion'] = self::siteVersion();
         $params['PluginVersion'] = SUCURISCAN_VERSION;
         $params['CleanDomain'] = self::getDomain();
-        $params['Year'] = gmdate('Y');
+        $params['Year'] = SucuriScan::datetime(null, 'Y');
         $params['FreemiumVisibility'] = SucuriScanInterface::isPremium() ? 'sucuriscan-hidden' : '';
 
         if (!array_key_exists('PageStyleClass', $params)) {
@@ -240,25 +230,6 @@ class SucuriScanTemplate extends SucuriScanRequest
      * by the dynamic variables provided by the developer through one of the parameters
      * of the function.
      *
-     * @param string $html The HTML content of a template file with its pseudo-variables parsed.
-     * @param array $params Key-value array with pseudo-variables shared with the template.
-     * @return string         The formatted HTML content of the base template.
-     */
-    public static function getBaseTemplate($html = '', $params = array())
-    {
-        $params = is_array($params) ? $params : array();
-
-        $params = self::sharedParams('base', $params);
-        $params['PageContent'] = $html;
-
-        return self::getTemplate('base', $params);
-    }
-
-    /**
-     * Generate a HTML code using a template and replacing all the pseudo-variables
-     * by the dynamic variables provided by the developer through one of the parameters
-     * of the function.
-     *
      * @param string $template Filename of the template that will be used to generate the page.
      * @param array $params Key-value array with pseudo-variables shared with the template.
      * @param string $type Template type; either page, section or snippet.
@@ -295,13 +266,9 @@ class SucuriScanTemplate extends SucuriScanRequest
         $fpath = sprintf($filenames[$type], SUCURISCAN_PLUGIN_PATH, $template);
         $output = SucuriScanFileInfo::fileContent($fpath);
 
-        /* replace the global pseudo-variables in the section/snippets templates. */
-        if (
-            $template == 'base'
-            && array_key_exists('PageContent', $params)
-            && strpos($params['PageContent'], '%%SUCURI.') !== false
-        ) {
-            $params['PageContent'] = self::replacePseudoVars($params['PageContent'], $params);
+        /* a page gets the global variables up front, so the rendered page is never re-scanned */
+        if ($type == 'page' && $template != 'base') {
+            $params = self::sharedParams('base', $params);
         }
 
         $output = self::replacePseudoVars($output, $params);
@@ -310,7 +277,9 @@ class SucuriScanTemplate extends SucuriScanRequest
             return $output;
         }
 
-        return self::getBaseTemplate($output, $params);
+        $params['PageContent'] = $output;
+
+        return self::getTemplate('base', $params);
     }
 
     /**

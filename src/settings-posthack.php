@@ -212,7 +212,7 @@ class SucuriScanSettingsPosthack extends SucuriScanSettings
             $user_list = $dbquery->get_results();
 
             $params['ResetPassword.PaginationLinks'] = SucuriScanTemplate::pagination(
-                '%%SUCURI.URL.Settings%%#posthack',
+                SucuriScanTemplate::getUrl('post_hack_actions'),
                 $total_items,
                 $max_per_page
             );
@@ -224,7 +224,7 @@ class SucuriScanSettingsPosthack extends SucuriScanSettings
 
         if ($user_list) {
             foreach ($user_list as $user) {
-                $user->user_registered_timestamp = strtotime($user->user_registered);
+                $user->user_registered_timestamp = SucuriScanDateTime::toEpoch($user->user_registered, new DateTimeZone('UTC'));
                 $user->user_registered_formatted = SucuriScan::datetime($user->user_registered_timestamp);
                 $disabled = ($user->user_login == $session->user_login) ? 'disabled' : '';
 
@@ -336,7 +336,7 @@ class SucuriScanSettingsPosthack extends SucuriScanSettings
                     'ResetPlugin.Disabled' => $input_disabled,
                     'ResetPlugin.Path' => $plugin_path,
                     'ResetPlugin.Unique' => crc32($plugin_path),
-                    'ResetPlugin.Repository' => $plugin_data['Repository'],
+                    'ResetPlugin.Repository' => esc_url($plugin_data['Repository']),
                     'ResetPlugin.Plugin' => SucuriScan::excerpt($plugin_data['Name'], 60),
                     'ResetPlugin.Version' => $plugin_data['Version'],
                     'ResetPlugin.Type' => $plugin_data['PluginType'],
@@ -467,11 +467,11 @@ class SucuriScanSettingsPosthack extends SucuriScanSettings
                 }
 
                 if (property_exists($data->update, 'package')) {
-                    $params['Update.ArchiveUrl'] = $data->update->package;
+                    $params['Update.ArchiveUrl'] = esc_url($data->update->package);
                 }
 
                 if (property_exists($data->update, 'url')) {
-                    $params['Update.MarketUrl'] = $data->update->url;
+                    $params['Update.MarketUrl'] = esc_url($data->update->url);
                 }
 
                 $response .= SucuriScanTemplate::getSnippet('settings-posthack-available-updates', $params);
@@ -492,8 +492,8 @@ class SucuriScanSettingsPosthack extends SucuriScanSettings
                         'Update.Version' => $data->Version,
                         'Update.NewVersion' => $data->update['new_version'],
                         'Update.TestedWith' => __('Newest WordPress', 'sucuri-scanner'),
-                        'Update.ArchiveUrl' => $data->update['package'],
-                        'Update.MarketUrl' => $data->update['url'],
+                        'Update.ArchiveUrl' => esc_url($data->update['package']),
+                        'Update.MarketUrl' => esc_url($data->update['url']),
                     )
                 );
             }

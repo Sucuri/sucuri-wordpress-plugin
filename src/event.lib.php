@@ -503,9 +503,11 @@ class SucuriScanEvent extends SucuriScan
             $monitor_fpath = sucuriscan_selfhosting_fpath();
 
             if ($monitor_fpath !== false) {
+                /* as in 2.8.1, log parsers read this file: the Timezone Override if set, otherwise UTC */
+                $zone = SucuriScanDateTime::overrideTimezone(SucuriScanOption::getOption(':timezone'));
                 $local_event = sprintf(
                     "%s WordPressAudit %s %s : %s\n",
-                    SucuriScan::datetime(null, 'Y-m-d H:i:s'),
+                    SucuriScanDateTime::format(time(), SucuriScanDateTime::MYSQL, $zone ? $zone : new DateTimeZone('UTC')),
                     SucuriScan::getTopLevelDomain(),
                     SucuriScanOption::getOption(':account'),
                     $message
@@ -573,9 +575,7 @@ class SucuriScanEvent extends SucuriScan
         $result['ttllogs'] = count($events);
 
         foreach ($events as $keyname => $message) {
-            $offset = strpos($keyname, '_');
-            $timestamp = substr($keyname, 0, $offset);
-            $status = self::sendLogToAPI($message, $timestamp);
+            $status = self::sendLogToAPI($message, SucuriScanDateTime::queueTimestamp($keyname));
 
             /* skip; API is busy */
             if ($status !== true) {

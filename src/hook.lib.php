@@ -65,10 +65,12 @@ class SucuriScanHook extends SucuriScanEvent
             $mime_type = $data->post_mime_type;
         }
 
-        /* translators: %1$s: media id, %2$s: media title, %3$s: mime type */
-        $message = sprintf(__('Media file added; ID: %1$s; name: %2$s; type: %3$s', 'sucuri-scanner'), $id, $title, $mime_type);
-        self::reportNoticeEvent($message);
-        self::notifyEvent('post_publication', $message);
+        $format =
+            /* translators: %1$s: media id, %2$s: media title, %3$s: mime type */
+            __('Media file added; ID: %1$s; name: %2$s; type: %3$s', 'sucuri-scanner');
+        self::reportNoticeEvent(sprintf($format, $id, $title, $mime_type));
+        /* authors set the title and the alert email is HTML: escape it there (the audit log escapes on display) */
+        self::notifyEvent('post_publication', sprintf($format, $id, self::escape($title), self::escape($mime_type)));
     }
 
     /**
@@ -661,8 +663,8 @@ class SucuriScanHook extends SucuriScanEvent
         $out['author'] = $data->post_author;
         $out['type'] = $data->post_type;
         $out['status'] = $data->post_status;
-        $out['inserted'] = $data->post_date;
-        $out['modified'] = $data->post_modified;
+        $out['inserted'] = self::postDate($data, 'date');
+        $out['modified'] = self::postDate($data, 'modified');
         $out['guid'] = $data->guid;
         $out['title'] = empty($data->post_title) ? '(empty)' : $data->post_title;
 
@@ -690,6 +692,27 @@ class SucuriScanHook extends SucuriScanEvent
         $entries = implode(',', $pieces); /* merge all entries together */
         /* translators: %s: list of post details */
         self::reportWarningEvent(sprintf(__('Post deleted: (multiple entries): %s', 'sucuri-scanner'), $entries));
+    }
+
+    /**
+     * Post creation or modification date in the display timezone, with its
+     * UTC offset: the audit message is stored as text and read later, possibly
+     * after the timezone settings have changed.
+     *
+     * Reads the GMT column, and the local one for drafts that were never
+     * published, whose GMT date is zero.
+     *
+     * @param  WP_Post $post  Post object.
+     * @param  string  $field Either "date" or "modified".
+     * @return string         Date such as "2026-07-01 10:00:00 -04:00", or
+     *                         empty when the post has none.
+     */
+    private static function postDate($post, $field)
+    {
+        $datetime = get_post_datetime($post, $field, 'gmt');
+        $datetime = $datetime ? $datetime : get_post_datetime($post, $field);
+
+        return $datetime ? SucuriScan::datetime($datetime->getTimestamp(), SucuriScanDateTime::MYSQL . ' P') : '';
     }
 
     /**

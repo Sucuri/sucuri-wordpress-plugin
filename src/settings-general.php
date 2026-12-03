@@ -550,21 +550,35 @@ function sucuriscan_settings_general_timezone($nonce)
 {
     $params = array();
     $current = time();
-    $options = array();
     $offsets = array(
         -12.0, -11.5, -11.0, -10.5, -10.0, -9.50, -9.00, -8.50, -8.00, -7.50,
         -7.00, -6.50, -6.00, -5.50, -5.00, -4.50, -4.00, -3.50, -3.00, -2.50,
-        -2.00, -1.50, -1.00, -0.50, +0.00, +0.50, +1.00, +1.50, +2.00, +2.50,
+        -2.00, -1.50, -1.00, -0.50, +0.50, +1.00, +1.50, +2.00, +2.50,
         +3.00, +3.50, +4.00, +4.50, +5.00, +5.50, +5.75, +6.00, +6.50, +7.00,
         +7.50, +8.00, +8.50, +8.75, +9.00, +9.50, 10.00, 10.50, 11.00, 11.50,
         12.00, 12.75, 13.00, 13.75, 14.00
+    );
+    $site_zone = wp_timezone();
+    $utc_zone = new DateTimeZone('UTC');
+    $options = array(
+        SucuriScanDateTime::OVERRIDE_DEFAULT => sprintf(
+            /* translators: %1$s: timezone name, %2$s: current date and time */
+            __('WordPress timezone: %1$s (%2$s)', 'sucuri-scanner'),
+            $site_zone->getName(),
+            SucuriScanDateTime::format($current, 'd M, Y H:i:s', $site_zone)
+        ),
+        SucuriScanDateTime::OVERRIDE_UTC => sprintf(
+            /* translators: %s: current date and time */
+            __('UTC (%s)', 'sucuri-scanner'),
+            SucuriScanDateTime::format($current, 'd M, Y H:i:s', $utc_zone)
+        ),
     );
 
     foreach ($offsets as $hour) {
         $sign = ($hour < 0) ? '-' : '+';
         $fill = (abs($hour) < 10) ? '0' : '';
         $keyname = sprintf('UTC%s%s%.2f', $sign, $fill, abs($hour));
-        $label = gmdate('d M, Y H:i:s', $current + ($hour * 3600));
+        $label = SucuriScanDateTime::format($current, 'd M, Y H:i:s', SucuriScanDateTime::overrideTimezone($keyname));
         $options[$keyname] = $keyname . ' (' . $label . ')';
     }
 
@@ -572,14 +586,18 @@ function sucuriscan_settings_general_timezone($nonce)
         $pattern = 'UTC[\-\+][0-9]{2}\.[0-9]{2}';
         $timezone = SucuriScanRequest::post(':timezone', $pattern);
 
-        if ($timezone) {
+        if ($timezone && array_key_exists($timezone, $options)) {
+            $names = array(
+                SucuriScanDateTime::OVERRIDE_DEFAULT => __('the WordPress timezone', 'sucuri-scanner'),
+                SucuriScanDateTime::OVERRIDE_UTC => 'UTC',
+            );
             /* translators: %s: timezone */
-            $message = sprintf(__('Timezone override will use %s', 'sucuri-scanner'), $timezone);
+            $message = sprintf(__('Timezone override will use %s', 'sucuri-scanner'), isset($names[$timezone]) ? $names[$timezone] : $timezone);
 
             SucuriScanOption::updateOption(':timezone', $timezone);
             SucuriScanEvent::reportInfoEvent($message);
             SucuriScanEvent::notifyEvent('plugin_change', $message);
-            SucuriScanInterface::info(__('The timezone for the date and time in the audit logs has been changed', 'sucuri-scanner'));
+            SucuriScanInterface::info(__('The timezone for the date and time in the plugin has been changed', 'sucuri-scanner'));
         }
     }
 

@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Sucuri Security - Auditing, Malware Scanner and Hardening 2.8.1\n"
+"Project-Id-Version: Sucuri Security - Auditing, Malware Scanner and Hardening 2.8.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sucuri-scanner\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-13T14:55:11+00:00\n"
+"POT-Creation-Date: 2026-12-02T04:26:18+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sucuri-scanner\n"
@@ -77,171 +77,171 @@ msgstr ""
 msgid "API key recovery for domain: %s"
 msgstr ""
 
-#: src/api.lib.php:530
+#: src/api.lib.php:514
 msgid "All Time"
 msgstr ""
 
-#: src/api.lib.php:534
+#: src/api.lib.php:518
 #: src/auditlogs.lib.php:801
 msgid "Today"
 msgstr ""
 
-#: src/api.lib.php:538
+#: src/api.lib.php:522
 msgid "Yesterday"
 msgstr ""
 
-#: src/api.lib.php:542
+#: src/api.lib.php:526
 msgid "This Week"
 msgstr ""
 
-#: src/api.lib.php:546
+#: src/api.lib.php:530
 msgid "Last 7 Days"
 msgstr ""
 
-#: src/api.lib.php:550
+#: src/api.lib.php:534
 msgid "Last Week"
 msgstr ""
 
-#: src/api.lib.php:554
+#: src/api.lib.php:538
 msgid "Last 14 Days"
 msgstr ""
 
-#: src/api.lib.php:558
+#: src/api.lib.php:542
 msgid "This Month"
 msgstr ""
 
-#: src/api.lib.php:562
+#: src/api.lib.php:546
 msgid "Last 30 Days"
 msgstr ""
 
-#: src/api.lib.php:566
+#: src/api.lib.php:550
 msgid "Last Month"
 msgstr ""
 
-#: src/api.lib.php:570
+#: src/api.lib.php:554
 msgid "This Year"
 msgstr ""
 
-#: src/api.lib.php:574
+#: src/api.lib.php:558
 msgid "Last Year"
 msgstr ""
 
-#: src/api.lib.php:578
+#: src/api.lib.php:562
 msgid "Custom"
 msgstr ""
 
-#: src/api.lib.php:586
+#: src/api.lib.php:570
 msgid "All Posts"
 msgstr ""
 
-#: src/api.lib.php:590
-#: src/api.lib.php:622
+#: src/api.lib.php:574
+#: src/api.lib.php:606
 msgid "Created"
 msgstr ""
 
-#: src/api.lib.php:594
-#: src/api.lib.php:652
-#: src/api.lib.php:674
+#: src/api.lib.php:578
+#: src/api.lib.php:636
+#: src/api.lib.php:658
 msgid "Updated"
 msgstr ""
 
-#: src/api.lib.php:598
-#: src/api.lib.php:630
-#: src/api.lib.php:656
-#: src/api.lib.php:678
+#: src/api.lib.php:582
+#: src/api.lib.php:614
+#: src/api.lib.php:640
+#: src/api.lib.php:662
 msgid "Deleted"
 msgstr ""
 
-#: src/api.lib.php:604
+#: src/api.lib.php:588
 msgid "All Logins"
 msgstr ""
 
-#: src/api.lib.php:608
+#: src/api.lib.php:592
 msgid "Failed"
 msgstr ""
 
-#: src/api.lib.php:612
+#: src/api.lib.php:596
 msgid "Succeeded"
 msgstr ""
 
-#: src/api.lib.php:618
+#: src/api.lib.php:602
 #: src/strings.php:211
 msgid "All Users"
 msgstr ""
 
-#: src/api.lib.php:626
+#: src/api.lib.php:610
 msgid "Edited"
 msgstr ""
 
-#: src/api.lib.php:636
+#: src/api.lib.php:620
 msgid "All Plugins"
 msgstr ""
 
-#: src/api.lib.php:640
-#: src/api.lib.php:666
+#: src/api.lib.php:624
+#: src/api.lib.php:650
 msgid "Installed"
 msgstr ""
 
-#: src/api.lib.php:644
-#: src/api.lib.php:670
-#: src/topt.lib.php:1814
+#: src/api.lib.php:628
+#: src/api.lib.php:654
+#: src/topt.lib.php:1815
 msgid "Activated"
 msgstr ""
 
-#: src/api.lib.php:648
-#: src/topt.lib.php:1818
-#: src/topt.lib.php:1870
+#: src/api.lib.php:632
+#: src/topt.lib.php:1819
+#: src/topt.lib.php:1871
 msgid "Deactivated"
 msgstr ""
 
-#: src/api.lib.php:662
+#: src/api.lib.php:646
 msgid "All Themes"
 msgstr ""
 
-#: src/api.lib.php:684
+#: src/api.lib.php:668
 msgid "All Files"
 msgstr ""
 
-#: src/api.lib.php:688
+#: src/api.lib.php:672
 msgid "Added"
 msgstr ""
 
-#: src/api.lib.php:694
+#: src/api.lib.php:678
 msgid "All Severities"
 msgstr ""
 
-#: src/api.lib.php:698
+#: src/api.lib.php:682
 msgid "Critical"
 msgstr ""
 
-#: src/api.lib.php:702
+#: src/api.lib.php:686
 msgid "Error"
 msgstr ""
 
-#: src/api.lib.php:706
+#: src/api.lib.php:690
 msgid "Warning"
 msgstr ""
 
-#: src/api.lib.php:710
+#: src/api.lib.php:694
 msgid "Notice"
 msgstr ""
 
-#: src/api.lib.php:714
+#: src/api.lib.php:698
 msgid "Info"
 msgstr ""
 
-#: src/api.lib.php:718
+#: src/api.lib.php:702
 msgid "Debug"
 msgstr ""
 
 #. translators: %1$s: plugin or theme name, %2$d: unique post or page identifier
-#: src/api.lib.php:1090
+#: src/api.lib.php:1043
 #, php-format
 msgid "WP Engine PHP Compatibility Checker: %1$s (created post #%2$d as cache)"
 msgstr ""
 
-#: src/api.lib.php:1433
-#: src/api.lib.php:1438
+#: src/api.lib.php:1386
+#: src/api.lib.php:1391
 msgid "WordPress version is not supported anymore"
 msgstr ""
 
@@ -253,34 +253,34 @@ msgstr ""
 msgid "End Date"
 msgstr ""
 
-#: src/auditlogs.lib.php:205
+#: src/auditlogs.lib.php:204
 msgid "API is not available; using local queue"
 msgstr ""
 
 #. translators: %s: number of seconds
-#: src/auditlogs.lib.php:208
+#: src/auditlogs.lib.php:207
 #, php-format
 msgid "API %s secs"
 msgstr ""
 
-#: src/auditlogs.lib.php:311
+#: src/auditlogs.lib.php:314
 msgid "There are no logs."
 msgstr ""
 
-#: src/auditlogs.lib.php:363
+#: src/auditlogs.lib.php:366
 msgid "status has been changed"
 msgstr ""
 
-#: src/auditlogs.lib.php:412
+#: src/auditlogs.lib.php:415
 msgid "The audit trail download link is invalid or expired."
 msgstr ""
 
-#: src/auditlogs.lib.php:413
-#: src/auditlogs.lib.php:434
+#: src/auditlogs.lib.php:416
+#: src/auditlogs.lib.php:437
 msgid "Audit trail export"
 msgstr ""
 
-#: src/auditlogs.lib.php:433
+#: src/auditlogs.lib.php:436
 msgid "The audit trails could not be read. No CSV was downloaded."
 msgstr ""
 
@@ -357,7 +357,7 @@ msgid "Event identifier cannot be empty"
 msgstr ""
 
 #. translators: %1$s: settings url, %2$s: settings url
-#: src/event.lib.php:792
+#: src/event.lib.php:791
 #, php-format
 msgid ""
 "<br><br>\n"
@@ -370,24 +370,24 @@ msgid ""
 ""
 msgstr ""
 
-#: src/event.lib.php:941
+#: src/event.lib.php:940
 msgid "Password Change"
 msgstr ""
 
 #. translators: %s: file path
-#: src/event.lib.php:1118
+#: src/event.lib.php:1117
 #, php-format
 msgid "%s cannot be deleted."
 msgstr ""
 
 #. translators: %s: comma-separated list of filenames
-#: src/event.lib.php:1130
+#: src/event.lib.php:1129
 #, php-format
 msgid "%s log files were deleted."
 msgstr ""
 
 #. translators: %s: filename
-#: src/event.lib.php:1132
+#: src/event.lib.php:1131
 #, php-format
 msgid "%s log file was deleted."
 msgstr ""
@@ -598,17 +598,17 @@ msgid "Cannot remove file from the allowlist; no permissions."
 msgstr ""
 
 #. translators: %1$s: media id, %2$s: media title, %3$s: mime type
-#: src/hook.lib.php:69
+#: src/hook.lib.php:70
 #, php-format
 msgid "Media file added; ID: %1$s; name: %2$s; type: %3$s"
 msgstr ""
 
-#: src/hook.lib.php:83
-#: src/hook.lib.php:112
-#: src/hook.lib.php:202
-#: src/hook.lib.php:1054
-#: src/hook.lib.php:1065
-#: src/hook.lib.php:1097
+#: src/hook.lib.php:85
+#: src/hook.lib.php:114
+#: src/hook.lib.php:204
+#: src/hook.lib.php:1074
+#: src/hook.lib.php:1085
+#: src/hook.lib.php:1117
 #: src/settings-general.php:327
 #: src/settings-general.php:328
 #: src/settings-general.php:329
@@ -618,81 +618,81 @@ msgstr ""
 msgid "unknown"
 msgstr ""
 
-#: src/hook.lib.php:84
-#: src/hook.lib.php:113
-#: src/hook.lib.php:1055
-#: src/hook.lib.php:1066
-#: src/hook.lib.php:1098
+#: src/hook.lib.php:86
+#: src/hook.lib.php:115
+#: src/hook.lib.php:1075
+#: src/hook.lib.php:1086
+#: src/hook.lib.php:1118
 msgid "user@domain.com"
 msgstr ""
 
 #. translators: %1$s: user_id, %2$s: role, %3$s: blog_id, %4$s: name, %5$s: email
-#: src/hook.lib.php:94
+#: src/hook.lib.php:96
 #, php-format
 msgid "User added to website; user_id: %1$s; role: %2$s; blog_id: %3$s; name: %4$s; email: %5$s"
 msgstr ""
 
 #. translators: %1$s: user_id, %2$s: blog_id, %3$s: name, %4$s: email
-#: src/hook.lib.php:123
+#: src/hook.lib.php:125
 #, php-format
 msgid "User removed from website; user_id: %1$s; blog_id: %2$s; name: %3$s; email: %4$s"
 msgstr ""
 
-#: src/hook.lib.php:140
-#: src/hook.lib.php:236
-#: src/hook.lib.php:305
-#: src/hook.lib.php:425
-#: src/hook.lib.php:554
-#: src/hook.lib.php:781
-#: src/hook.lib.php:808
-#: src/hook.lib.php:912
-#: src/hook.lib.php:960
+#: src/hook.lib.php:142
+#: src/hook.lib.php:238
+#: src/hook.lib.php:307
+#: src/hook.lib.php:427
+#: src/hook.lib.php:556
+#: src/hook.lib.php:801
+#: src/hook.lib.php:828
+#: src/hook.lib.php:932
+#: src/hook.lib.php:980
 #: src/lastlogins-failed.php:251
 msgid "Unknown"
 msgstr ""
 
 #. translators: %1$s: category ID, %2$s: category name
-#: src/hook.lib.php:143
+#: src/hook.lib.php:145
 #, php-format
 msgid "Category created; ID: %1$s; name: %2$s"
 msgstr ""
 
 #. translators: %s: WordPress version
-#: src/hook.lib.php:158
+#: src/hook.lib.php:160
 #, php-format
 msgid "WordPress updated to version: %s"
 msgstr ""
 
 #. translators: %1$s: link ID, %2$s: name, %3$s: url, %4$s: target
-#: src/hook.lib.php:184
+#: src/hook.lib.php:186
 #, php-format
 msgid "Bookmark link added; ID: %1$s; name: %2$s; url: %3$s; target: %4$s"
 msgstr ""
 
 #. translators: %1$s: link ID, %2$s: name, %3$s: url, %4$s: target
-#: src/hook.lib.php:215
+#: src/hook.lib.php:217
 #, php-format
 msgid "Bookmark link edited; ID: %1$s; name: %2$s; url: %3$s; target: %4$s"
 msgstr ""
 
 #. translators: %s: username
-#: src/hook.lib.php:238
+#: src/hook.lib.php:240
 #, php-format
 msgid "User authentication failed: %s"
 msgstr ""
 
-#: src/hook.lib.php:292
+#: src/hook.lib.php:294
 msgid "Attempt to reset password by attacking WP/2.8.3 bug"
 msgstr ""
 
 #. translators: %s: username
-#: src/hook.lib.php:307
+#: src/hook.lib.php:309
 #, php-format
 msgid "User authentication succeeded: %s"
 msgstr ""
 
 #. translators: %1$s: option name, %2$s: old value, %3$s: new value
-#: src/hook.lib.php:339
+#: src/hook.lib.php:341
 #, php-format
 msgid ""
 "The value of the option <b>%1$s</b> was changed from <b>'%2$s'</b> to <b>'%3$s'</b>.<br>\n"
@@ -700,259 +700,259 @@ msgid ""
 msgstr ""
 
 #. translators: %1$s: option name, %2$s: old value, %3$s: new value
-#: src/hook.lib.php:346
+#: src/hook.lib.php:348
 #, php-format
 msgid "%1$s: from '%2$s' to '%3$s',"
 msgstr ""
 
-#: src/hook.lib.php:356
+#: src/hook.lib.php:358
 msgid "Common"
 msgstr ""
 
-#: src/hook.lib.php:360
+#: src/hook.lib.php:362
 msgid "Global"
 msgstr ""
 
 #. translators: %s: name of the settings page
-#: src/hook.lib.php:375
+#: src/hook.lib.php:377
 #, php-format
 msgid "%s settings changed"
 msgstr ""
 
 #. translators: %1$s: message, %2$s: list of changed options
-#: src/hook.lib.php:379
+#: src/hook.lib.php:381
 #, php-format
 msgid "%1$s: (multiple entries): %2$s"
 msgstr ""
 
 #. translators: %1$s: action (activated/deactivated), %2$s: plugin name, %3$s: version, %4$s: plugin path, %5$s: network status
-#: src/hook.lib.php:438
+#: src/hook.lib.php:440
 #, php-format
 msgid "Plugin %1$s: %2$s (v%3$s; %4$s%5$s)"
 msgstr ""
 
-#: src/hook.lib.php:501
+#: src/hook.lib.php:503
 msgid "Plugins deleted: (multiple entries):"
 msgstr ""
 
-#: src/hook.lib.php:503
+#: src/hook.lib.php:505
 msgid "Plugin deleted:"
 msgstr ""
 
 #. translators: %s: filename of the edited plugin
-#: src/hook.lib.php:530
+#: src/hook.lib.php:532
 #, php-format
 msgid "Plugin editor used in: %s"
 msgstr ""
 
 #. translators: %s: name of the installed plugin
-#: src/hook.lib.php:556
+#: src/hook.lib.php:558
 #, php-format
 msgid "Plugin installed: %s"
 msgstr ""
 
-#: src/hook.lib.php:620
+#: src/hook.lib.php:622
 msgid "Plugins updated: (multiple entries):"
 msgstr ""
 
-#: src/hook.lib.php:622
+#: src/hook.lib.php:624
 msgid "Plugin updated:"
 msgstr ""
 
 #. translators: %s: list of post details
-#: src/hook.lib.php:692
+#: src/hook.lib.php:694
 #, php-format
 msgid "Post deleted: (multiple entries): %s"
 msgstr ""
 
-#: src/hook.lib.php:706
+#: src/hook.lib.php:726
 msgid "Ignore corrupted post data"
 msgstr ""
 
-#: src/hook.lib.php:711
+#: src/hook.lib.php:731
 msgid "Skip events for equal transitions"
 msgstr ""
 
-#: src/hook.lib.php:735
+#: src/hook.lib.php:755
 msgid "Skip events for postman-smtp alerts"
 msgstr ""
 
-#: src/hook.lib.php:740
+#: src/hook.lib.php:760
 msgid "Skip events for ignored post-types"
 msgstr ""
 
-#: src/hook.lib.php:746
+#: src/hook.lib.php:766
 msgid "Skip events for ignored post transitions"
 msgstr ""
 
 #. translators: %s: ID of the post
-#: src/hook.lib.php:753
+#: src/hook.lib.php:773
 #, php-format
 msgid "ID: %s"
 msgstr ""
 
 #. translators: %s: old status of the post
-#: src/hook.lib.php:755
+#: src/hook.lib.php:775
 #, php-format
 msgid "Old status: %s"
 msgstr ""
 
 #. translators: %s: new status of the post
-#: src/hook.lib.php:757
+#: src/hook.lib.php:777
 #, php-format
 msgid "New status: %s"
 msgstr ""
 
 #. translators: %s: title of the post
-#: src/hook.lib.php:761
+#: src/hook.lib.php:781
 #, php-format
 msgid "Title: %s"
 msgstr ""
 
 #. translators: %s: type of the post (e.g. Post, Page)
-#: src/hook.lib.php:765
+#: src/hook.lib.php:785
 #, php-format
 msgid "%s status has been changed"
 msgstr ""
 
 #. translators: %1$s: ID of the post, %2$s: title of the post, %3$s: status of the post
-#: src/hook.lib.php:792
+#: src/hook.lib.php:812
 #, php-format
 msgid "Post moved to trash; ID: %1$s; name: %2$s; status: %3$s"
 msgstr ""
 
-#: src/hook.lib.php:809
+#: src/hook.lib.php:829
 msgid "Publication"
 msgstr ""
 
 #. translators: %1$s: post type, %2$s: action (created/updated), %3$s: post ID, %4$s: post title
-#: src/hook.lib.php:828
+#: src/hook.lib.php:848
 #, php-format
 msgid "%1$s was %2$s; ID: %3$s; name: %4$s"
 msgstr ""
 
 #. translators: %s: username or email of the account
-#: src/hook.lib.php:894
+#: src/hook.lib.php:914
 #, php-format
 msgid "Password retrieval attempt: %s"
 msgstr ""
 
 #. translators: %s: name of the deleted theme
-#: src/hook.lib.php:915
+#: src/hook.lib.php:935
 #, php-format
 msgid "Theme deleted: %s"
 msgstr ""
 
 #. translators: %1$s: theme name, %2$s: filename
-#: src/hook.lib.php:940
+#: src/hook.lib.php:960
 #, php-format
 msgid "Theme editor used in: %1$s/%2$s"
 msgstr ""
 
 #. translators: %s: name of the installed theme
-#: src/hook.lib.php:963
+#: src/hook.lib.php:983
 #, php-format
 msgid "Theme installed: %s"
 msgstr ""
 
 #. translators: %s: name of the new theme
-#: src/hook.lib.php:979
+#: src/hook.lib.php:999
 #, php-format
 msgid "Theme activated: %s"
 msgstr ""
 
-#: src/hook.lib.php:1022
+#: src/hook.lib.php:1042
 msgid "Themes updated: (multiple entries):"
 msgstr ""
 
-#: src/hook.lib.php:1024
+#: src/hook.lib.php:1044
 msgid "Theme updated:"
 msgstr ""
 
 #. translators: %d: ID of the deleted user user
-#: src/hook.lib.php:1044
+#: src/hook.lib.php:1064
 #, php-format
 msgid "User account deleted; ID: %d"
 msgstr ""
 
 #. translators: %1$s: ID, %2$s: name, %3$s: old name, %4$s: email, %5$s: old email, %6$s: roles, %7$s: old roles
-#: src/hook.lib.php:1077
+#: src/hook.lib.php:1097
 #, php-format
 msgid "User account edited; ID: %1$s; name: %2$s; old_name: %3$s; email: %4$s; old_email: %5$s; roles: %6$s; old_roles: %7$s"
 msgstr ""
 
 #. translators: %1$s: ID, %2$s: name, %3$s: email, %4$s: roles
-#: src/hook.lib.php:1110
+#: src/hook.lib.php:1130
 #, php-format
 msgid "User account created; ID: %1$s; name: %2$s; email: %3$s; roles: %4$s"
 msgstr ""
 
 #. translators: %1$s: base ID, %2$s: widget ID, %3$s: action (added to/deleted from), %4$s: sidebar ID, %5$d: widget number, %6$d: width, %7$d: height
-#: src/hook.lib.php:1155
+#: src/hook.lib.php:1175
 #, php-format
 msgid "Widget %1$s (%2$s) %3$s %4$s (#%5$d; size %6$dx%7$d)"
 msgstr ""
 
-#: src/integrity.lib.php:113
+#: src/integrity.lib.php:114
 #: src/settings-general.php:46
 #: src/settings-general.php:521
 #: src/settings-posthack.php:59
 msgid "You need to confirm that you understand the risk of this operation."
 msgstr ""
 
-#: src/integrity.lib.php:121
+#: src/integrity.lib.php:122
 msgid "Requested action is not supported."
 msgstr ""
 
-#: src/integrity.lib.php:131
+#: src/integrity.lib.php:132
 msgid "Core file restored"
 msgstr ""
 
-#: src/integrity.lib.php:132
+#: src/integrity.lib.php:133
 msgid "Non-core file deleted"
 msgstr ""
 
-#: src/integrity.lib.php:133
+#: src/integrity.lib.php:134
 msgid "Core file marked as fixed"
 msgstr ""
 
-#: src/integrity.lib.php:138
+#: src/integrity.lib.php:139
 msgid "Nothing was selected from the list."
 msgstr ""
 
-#: src/integrity.lib.php:149
+#: src/integrity.lib.php:150
 msgid "Integrity data is currently unavailable; please try again later."
 msgstr ""
 
-#: src/integrity.lib.php:260
+#: src/integrity.lib.php:261
 msgid "Server is not fast enough to process this action; maximum execution time reached"
 msgstr ""
 
 #. translators: %1$d: number of processed files, %2$d: total number of files
-#: src/integrity.lib.php:270
+#: src/integrity.lib.php:271
 #, php-format
 msgid "Only <b>%1$d</b> out of <b>%2$d</b> files were processed."
 msgstr ""
 
 #. translators: %1$d: number of processed files, %2$d: total number of files
-#: src/integrity.lib.php:280
+#: src/integrity.lib.php:281
 #, php-format
 msgid "<b>%1$d</b> out of <b>%2$d</b> files were successfully processed."
 msgstr ""
 
-#: src/integrity.lib.php:521
+#: src/integrity.lib.php:522
 msgid "The plugin has no permission to delete this file because it was created by a different system user who has more privileges than your account. Please use FTP to delete it."
 msgstr ""
 
-#: src/integrity.lib.php:526
+#: src/integrity.lib.php:527
 msgid "The plugin has no permission to restore this file because it was modified by a different system user who has more privileges than your account. Please use FTP to restore it."
 msgstr ""
 
-#: src/integrity.lib.php:531
+#: src/integrity.lib.php:532
 msgid "The plugin has no permission to restore this file because its directory is owned by a different system user who has more privileges than your account. Please use FTP to restore it."
 msgstr ""
 
-#: src/integrity.lib.php:634
+#: src/integrity.lib.php:635
 #: src/strings.php:668
 #: src/strings.php:673
 msgid "WordPress Integrity Diff Utility"
@@ -1032,16 +1032,16 @@ msgstr ""
 msgid "Last-logins data file is not writable: <code>%s</code>"
 msgstr ""
 
-#: src/lastlogins.php:307
+#: src/lastlogins.php:310
 msgid "Invalid last-logins storage file"
 msgstr ""
 
-#: src/lastlogins.php:314
+#: src/lastlogins.php:317
 msgid "No last-logins data is available"
 msgstr ""
 
 #. translators: %1$s: date and time, %2$s: IP address, %3$s: hostname, %4$s: page url
-#: src/lastlogins.php:462
+#: src/lastlogins.php:468
 #, php-format
 msgid "Last login was at <b>%1$s</b> from <b>%2$s</b> <em>(%3$s)</em> <a href=\"%4$s\" target=\"_self\">view all logs</a>"
 msgstr ""
@@ -2039,14 +2039,30 @@ msgstr ""
 msgid "Data is incorrectly encoded"
 msgstr ""
 
+#. translators: %1$s: timezone name, %2$s: current date and time
+#: src/settings-general.php:566
+#, php-format
+msgid "WordPress timezone: %1$s (%2$s)"
+msgstr ""
+
+#. translators: %s: current date and time
+#: src/settings-general.php:572
+#, php-format
+msgid "UTC (%s)"
+msgstr ""
+
+#: src/settings-general.php:591
+msgid "the WordPress timezone"
+msgstr ""
+
 #. translators: %s: timezone
-#: src/settings-general.php:577
+#: src/settings-general.php:595
 #, php-format
 msgid "Timezone override will use %s"
 msgstr ""
 
-#: src/settings-general.php:582
-msgid "The timezone for the date and time in the audit logs has been changed"
+#: src/settings-general.php:600
+msgid "The timezone for the date and time in the plugin has been changed"
 msgstr ""
 
 #: src/settings-hardening.php:102
@@ -2584,28 +2600,28 @@ msgstr ""
 msgid "Site is not Clean"
 msgstr ""
 
-#: src/sitecheck.lib.php:321
+#: src/sitecheck.lib.php:322
 msgid "Not blocklisted"
 msgstr ""
 
-#: src/sitecheck.lib.php:346
+#: src/sitecheck.lib.php:347
 msgid "In the blocklist"
 msgstr ""
 
 #. translators: %d: number of iframes
-#: src/sitecheck.lib.php:401
+#: src/sitecheck.lib.php:402
 #, php-format
 msgid "iFrames: %d"
 msgstr ""
 
 #. translators: %d: number of links
-#: src/sitecheck.lib.php:417
+#: src/sitecheck.lib.php:418
 #, php-format
 msgid "Links: %d"
 msgstr ""
 
 #. translators: %d: number of scripts
-#: src/sitecheck.lib.php:439
+#: src/sitecheck.lib.php:440
 #, php-format
 msgid "Scripts: %d"
 msgstr ""
@@ -3420,7 +3436,7 @@ msgid "Timezone Override"
 msgstr ""
 
 #: src/strings.php:508
-msgid "This option defines the timezone that will be used through out the entire plugin to print the dates and times whenever is necessary. This option also affects the date and time of the logs visible in the audit logs panel which is data that comes from a remote server configured to use Eastern Daylight Time (EDT). WordPress offers an option in the general settings page to allow you to configure the timezone for the entire website, however, if you are experiencing problems with the time in the audit logs, this option will help you fix them."
+msgid "Every date and time shown by the plugin, including the last logins, the audit logs, reports and email alerts, uses the timezone selected in the WordPress general settings. Choose UTC or a fixed offset here only if you want the plugin to use a different timezone than the rest of the site. Fixed offsets do not follow daylight saving time."
 msgstr ""
 
 #: src/strings.php:512
@@ -3784,7 +3800,7 @@ msgid "Mode:"
 msgstr ""
 
 #: src/strings.php:783
-msgid "Please enable site caching on your WAF to use these settings. If you are a Sucuri client and require assistance, please <a href=\"https://docs.sucuri.net/billing/how-do-i-open-a-general-support-ticket/\" target=\"_blank\" rel=\"noopener\">{{create a ticket}}</a> and reach out to the firewall team for support."
+msgid "Please enable site caching on your WAF to use these settings. If you are a Sucuri client and require assistance, please <a href=\"https://docs.sucuri.net/billing/how-do-i-open-a-general-support-ticket/\" target=\"_blank\" rel=\"noopener\">create a ticket</a> and reach out to the firewall team for support."
 msgstr ""
 
 #: src/strings.php:792
@@ -3883,11 +3899,11 @@ msgstr ""
 msgid "Two-Factor Authentication is already enabled for your account."
 msgstr ""
 
-#: src/template.lib.php:141
+#: src/template.lib.php:131
 msgid "Activate Your Firewall API Key"
 msgstr ""
 
-#: src/template.lib.php:281
+#: src/template.lib.php:252
 msgid "Invalid template type"
 msgstr ""
 
@@ -3966,13 +3982,13 @@ msgid "Two-Factor is already enabled."
 msgstr ""
 
 #: src/topt.lib.php:1526
-#: src/topt.lib.php:2210
+#: src/topt.lib.php:2211
 msgid "Incorrect nonce."
 msgstr ""
 
 #: src/topt.lib.php:1532
 #: src/topt.lib.php:1572
-#: src/topt.lib.php:2216
+#: src/topt.lib.php:2217
 msgid "Incorrect user."
 msgstr ""
 
@@ -3981,89 +3997,89 @@ msgstr ""
 msgid "Unable to generate secret."
 msgstr ""
 
-#: src/topt.lib.php:1647
+#: src/topt.lib.php:1648
 msgid "You are not allowed to list users."
 msgstr ""
 
-#: src/topt.lib.php:1816
+#: src/topt.lib.php:1817
 msgid "Enforced / not active"
 msgstr ""
 
-#: src/topt.lib.php:1842
+#: src/topt.lib.php:1843
 msgid "Activate two factor for all users"
 msgstr ""
 
-#: src/topt.lib.php:1843
+#: src/topt.lib.php:1844
 msgid "Activate two factor for selected users"
 msgstr ""
 
-#: src/topt.lib.php:1844
+#: src/topt.lib.php:1845
 msgid "Deactivate two factor for all users"
 msgstr ""
 
-#: src/topt.lib.php:1845
+#: src/topt.lib.php:1846
 msgid "Deactivate two factor for selected users"
 msgstr ""
 
-#: src/topt.lib.php:1846
+#: src/topt.lib.php:1847
 msgid "Reset two factor for selected users (keep enforcement)"
 msgstr ""
 
-#: src/topt.lib.php:1847
+#: src/topt.lib.php:1848
 msgid "Reset two factor for all users (keep enforcement)"
 msgstr ""
 
-#: src/topt.lib.php:1848
+#: src/topt.lib.php:1849
 msgid "Delete all two-factor data and disable enforcement"
 msgstr ""
 
-#: src/topt.lib.php:1875
+#: src/topt.lib.php:1876
 msgid "Activated for all users"
 msgstr ""
 
-#: src/topt.lib.php:1878
+#: src/topt.lib.php:1879
 msgid "Activated for some users"
 msgstr ""
 
-#: src/topt.lib.php:2035
+#: src/topt.lib.php:2036
 msgid "You are not allowed to modify Two-Factor settings."
 msgstr ""
 
-#: src/topt.lib.php:2051
+#: src/topt.lib.php:2052
 msgid "Two-Factor enforced for all users."
 msgstr ""
 
-#: src/topt.lib.php:2061
+#: src/topt.lib.php:2062
 msgid "Two-Factor deactivated for all users."
 msgstr ""
 
-#: src/topt.lib.php:2068
-#: src/topt.lib.php:2086
-#: src/topt.lib.php:2127
+#: src/topt.lib.php:2069
+#: src/topt.lib.php:2087
+#: src/topt.lib.php:2128
 msgid "No users selected."
 msgstr ""
 
-#: src/topt.lib.php:2079
+#: src/topt.lib.php:2080
 msgid "Two-Factor enforced for selected users."
 msgstr ""
 
-#: src/topt.lib.php:2121
+#: src/topt.lib.php:2122
 msgid "Two-Factor deactivated for selected users."
 msgstr ""
 
-#: src/topt.lib.php:2139
+#: src/topt.lib.php:2140
 msgid "Two-Factor settings reset for selected users."
 msgstr ""
 
-#: src/topt.lib.php:2163
+#: src/topt.lib.php:2164
 msgid "Two-Factor settings reset for all users."
 msgstr ""
 
-#: src/topt.lib.php:2182
+#: src/topt.lib.php:2183
 msgid "All Two-Factor data deleted and enforcement disabled."
 msgstr ""
 
-#: src/topt.lib.php:2188
+#: src/topt.lib.php:2189
 msgid "Invalid two-factor action selected."
 msgstr ""
 
@@ -4159,6 +4175,6 @@ msgstr ""
 msgid "Your WordPress install is following <a href=\"https://sucuri.net/guides/wordpress-security\" target=\"_blank\" rel=\"noopener\">the security best practices</a>."
 msgstr ""
 
-#: sucuri.php:362
+#: sucuri.php:363
 msgid "Sucuri plugin has been uninstalled"
 msgstr ""

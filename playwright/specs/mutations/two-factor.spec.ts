@@ -31,6 +31,7 @@ import {
 } from "../../support/pages/two-factor.page";
 import { totp } from "../../support/totp";
 import { withFreshUser } from "../../support/auth";
+import { readLastLoginsLines } from "../../support/last-logins";
 import {
   restoreAllUserMeta,
   restorePluginData,
@@ -148,10 +149,18 @@ test.describe("Two-Factor Authentication", () => {
     await admin2fa.resetForSelectedUsers([testAdminUser]);
 
     // First login: no secret yet -> SETUP screen; complete it -> wp-admin.
+    const loginsBefore = readLastLoginsLines().length;
     await withFreshUser(browser, async (p) => {
       await loginExpect2FA(p, testAdminUser, "setup");
       await completeSetupWithGeneratedCode(p);
     });
+
+    // A login completed through 2FA is recorded in Last Logins, with its timestamp.
+    const logins = readLastLoginsLines();
+    expect(logins.length).toBe(loginsBefore + 1);
+    const recorded = logins[logins.length - 1];
+    expect(recorded.user_login).toBe(testAdminUser.login);
+    expect(Number(recorded.user_lastlogin_ts)).toBeGreaterThan(0);
 
     // Second login: secret now stored -> VERIFY screen.
     await withFreshUser(browser, async (p) => {

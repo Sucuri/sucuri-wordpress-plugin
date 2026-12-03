@@ -520,7 +520,7 @@ class SucuriScanTwoFactor extends SucuriScan
         $user = get_user_by('id', $user_id);
 
         if ($user instanceof WP_User) {
-            do_action('wp_login', $user->user_login, $user);
+            do_action('wp_login', $user->user_login, $user); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- fires the core login hook on purpose.
         }
 
         wp_safe_redirect($redirect_to);
@@ -1614,6 +1614,7 @@ class SucuriScanTwoFactor extends SucuriScan
         list($status_id, $status_text) = self::compute_policy_status();
 
         return SucuriScanTemplate::getSection('2fa-users', array(
+            'URL.2FA' => admin_url('admin.php?page=sucuriscan_2fa'),
             'BulkOptions' => self::build_bulk_options(),
             'TwoFactor.Status' => (string) $status_id,
             'TwoFactor.StatusText' => $status_text,

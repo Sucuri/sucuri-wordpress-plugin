@@ -16,12 +16,15 @@ jQuery(document).ready(function ($) {
             $('.sucuriscan-ipaccess-table tbody').html('');
 
             for (var i in data.blocklist) {
-                $('.sucuriscan-ipaccess-table tbody').append('<tr>' +
-                '<td><span class="sucuriscan-monospace">' + data.blocklist[i] + '</span></td>' +
-                '<td><button class="button button-primary sucuriscan-deblocklist" ' +
-                'data-cy="' + data.blocklist[i] + '" ' +
-                'ip="' + data.blocklist[i] + '">{{Delete}}</button></td>' +
-                '</tr>');
+                $('.sucuriscan-ipaccess-table tbody').append($('<tr>').append(
+                    $('<td>').append($('<span>', {class: 'sucuriscan-monospace', text: data.blocklist[i]})),
+                    $('<td>').append($('<button>', {
+                        class: 'button button-primary sucuriscan-deblocklist',
+                        'data-cy': data.blocklist[i],
+                        ip: data.blocklist[i],
+                        text: '{{Delete}}'
+                    }))
+                ));
             }
         });
     };

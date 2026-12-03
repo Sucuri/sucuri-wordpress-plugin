@@ -4,23 +4,31 @@
     /* jshint camelcase: false */
     jQuery(document).ready(function ($) {
         var sucuriscanSiteCheckLinks = function (target, links) {
-            if (links.length === 0) {
+            if (!links || typeof links !== 'object' || $.isEmptyObject(links)) {
                 $(target).html('<div class="sucuriscan-panel"><em>{{No data available}}</em></div>');
                 return;
             }
 
-            var tbody = $('<tbody>');
-            var options = {class: 'wp-list-table widefat sucuriscan-table'};
+            var $tbody = $('<tbody>');
 
-            for (var key in links) {
-                if (links.hasOwnProperty(key)) {
-                    tbody.append('<tr><td><a href="' + links[key] + '" target="_b' +
-                        'lank" class="sucuriscan-monospace">' + links[key] + '</a></t' +
-                        'd></tr>');
+            /* URLs come from the scanned page: set them as text/attributes, do not concatenate HTML */
+            $.each(links, function (_, href) {
+                var $cell = $('<td>', {class: 'sucuriscan-monospace', text: href});
+
+                if (/^https?:\/\//i.test(href)) {
+                    $cell = $('<td>').append($('<a>', {
+                        href: href,
+                        target: '_blank',
+                        rel: 'noopener noreferrer',
+                        class: 'sucuriscan-monospace',
+                        text: href
+                    }));
                 }
-            }
 
-            $(target).html($('<table>', options).html(tbody));
+                $tbody.append($('<tr>').append($cell));
+            });
+
+            $(target).html($('<table>', {class: 'wp-list-table widefat sucuriscan-table'}).html($tbody));
         };
 
         $.post('%%SUCURI.AjaxURL.Dashboard%%', {
